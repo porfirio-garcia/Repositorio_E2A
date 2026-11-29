@@ -121,6 +121,15 @@
     background: #101827;
 }
 
+.tes-revision__adjunto img {
+    display: block;
+    max-width: 100%;
+    max-height: 34rem;
+    height: auto;
+    object-fit: contain;
+    border-radius: .85rem;
+}
+
 .tes-revision__acciones form {
     margin-top: 1rem;
 }

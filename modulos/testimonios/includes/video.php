@@ -1,18 +1,22 @@
 <?php
 declare(strict_types=1);
 
-const TES_FORMATOS_VIDEO = [
+const TES_FORMATOS_ADJUNTO = [
+    'jpg' => ['image/jpeg'],
+    'png' => ['image/png'],
+    'webp' => ['image/webp'],
+    'gif' => ['image/gif'],
     'mp4' => ['video/mp4'],
     'webm' => ['video/webm'],
     'mov' => ['video/quicktime'],
     'avi' => ['video/x-msvideo', 'video/avi', 'video/msvideo'],
     'mkv' => ['video/x-matroska', 'video/matroska'],
 ];
-const TES_FORMATOS_VIDEO_TEXTO = 'MP4, WebM, MOV, AVI y MKV';
+const TES_FORMATOS_ADJUNTO_TEXTO = 'JPG, PNG, WebP, GIF, MP4, WebM, MOV, AVI y MKV';
 
-function tes_extension_video(string|false $mime): ?string
+function tes_extension_adjunto(string|false $mime): ?string
 {
-    foreach (TES_FORMATOS_VIDEO as $extension => $tipos) {
+    foreach (TES_FORMATOS_ADJUNTO as $extension => $tipos) {
         if (in_array($mime, $tipos, true)) {
             return $extension;
         }
@@ -21,17 +25,17 @@ function tes_extension_video(string|false $mime): ?string
     return null;
 }
 
-function tes_mime_video_guardado(mixed $archivo): ?string
+function tes_mime_adjunto_guardado(mixed $archivo): ?string
 {
     if (!is_string($archivo) || !preg_match('/\A[a-f0-9]{32}\.([a-z0-9]+)\z/', $archivo, $partes)) {
         return null;
     }
 
-    return TES_FORMATOS_VIDEO[$partes[1]][0] ?? null;
+    return TES_FORMATOS_ADJUNTO[$partes[1]][0] ?? null;
 }
 
-/** Entrega un video después de que el controlador comprueba el acceso. */
-function tes_entregar_video(string $archivo, string $mime, bool $descargar): never
+/** Entrega un archivo después de que el controlador comprueba el acceso. */
+function tes_entregar_adjunto(string $archivo, string $mime, bool $descargar): never
 {
     // La reproducción puede durar varios segundos. Libera la sesión para otras solicitudes.
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -40,12 +44,12 @@ function tes_entregar_video(string $archivo, string $mime, bool $descargar): nev
 
     $ruta = __DIR__ . '/../video/' . $archivo;
     if (!is_file($ruta) || !is_readable($ruta)) {
-        no_encontrado('El archivo de video no está disponible.');
+        no_encontrado('El archivo adjunto no está disponible.');
     }
 
     $tamano = filesize($ruta);
     if ($tamano === false || $tamano === 0) {
-        no_encontrado('El video está vacío.');
+        no_encontrado('El archivo adjunto está vacío.');
     }
 
     $inicio = 0;

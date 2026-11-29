@@ -103,34 +103,51 @@ if ($carreraId !== null) {
 }
 
 
-/** Guarda el video opcional con extensión generada a partir del tipo real. */
-function tes_guardar_video(array $video): ?string
+/** Guarda el archivo opcional con extensión generada a partir del tipo real. */
+function tes_guardar_adjunto(array $archivos): ?string
 {
-    $error = $video['error'] ?? null;
+    // El formulario conserva el nombre de campo «video» de la versión anterior.
+    if ($archivos === []) {
+        return null;
+    }
+
+    $adjunto = $archivos['video'] ?? null;
+    if (count($archivos) !== 1 || !is_array($adjunto) || !is_int($adjunto['error'] ?? null)) {
+        throw new InvalidArgumentException('Adjunta una sola imagen o un solo video.');
+    }
+
+    $error = $adjunto['error'];
     if ($error === UPLOAD_ERR_NO_FILE) {
         return null;
     }
 
     if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
-        throw new InvalidArgumentException('El video supera el tamaño permitido por el servidor.');
+        throw new InvalidArgumentException('El archivo supera el tamaño permitido por el servidor.');
     }
-    if ($error !== UPLOAD_ERR_OK || !is_string($video['tmp_name'] ?? null)
-        || !is_uploaded_file($video['tmp_name']) || !is_int($video['size'] ?? null)) {
-        throw new InvalidArgumentException('No fue posible recibir el video. Vuelve a seleccionarlo.');
+    if ($error !== UPLOAD_ERR_OK || !is_string($adjunto['tmp_name'] ?? null)
+        || !is_uploaded_file($adjunto['tmp_name']) || !is_int($adjunto['size'] ?? null)) {
+        throw new InvalidArgumentException('No fue posible recibir el archivo. Vuelve a seleccionarlo.');
     }
-    if ($video['size'] < 1 || $video['size'] > 35 * 1024 * 1024) {
-        throw new InvalidArgumentException('Sube un video de hasta 35 MB.');
+    if ($adjunto['size'] < 1 || $adjunto['size'] > 35 * 1024 * 1024) {
+        throw new InvalidArgumentException('Adjunta un archivo de hasta 35 MB.');
     }
 
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($video['tmp_name']);
-    $extension = tes_extension_video($mime);
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($adjunto['tmp_name']);
+    $extension = tes_extension_adjunto($mime);
     if ($extension === null) {
-        throw new InvalidArgumentException('Puedes subir videos en ' . TES_FORMATOS_VIDEO_TEXTO . '.');
+        throw new InvalidArgumentException('Formatos permitidos: ' . TES_FORMATOS_ADJUNTO_TEXTO . '.');
+    }
+
+    if (str_starts_with($mime, 'image/')) {
+        $imagen = getimagesize($adjunto['tmp_name']);
+        if ($imagen === false || $imagen['mime'] !== $mime) {
+            throw new InvalidArgumentException('Selecciona una imagen válida.');
+        }
     }
 
     $archivo = bin2hex(random_bytes(16)) . '.' . $extension;
-    if (!move_uploaded_file($video['tmp_name'], __DIR__ . '/video/' . $archivo)) {
-        throw new RuntimeException('No fue posible guardar el video.');
+    if (!move_uploaded_file($adjunto['tmp_name'], __DIR__ . '/video/' . $archivo)) {
+        throw new RuntimeException('No fue posible guardar el archivo adjunto.');
     }
 
     return $archivo;
@@ -139,7 +156,7 @@ function tes_guardar_video(array $video): ?string
 $archivo = null;
 $conexion = bd();
 try {
-    $archivo = tes_guardar_video($_FILES['video'] ?? ['error' => UPLOAD_ERR_NO_FILE]);
+    $archivo = tes_guardar_adjunto($_FILES);
     $conexion->beginTransaction();
     $consulta = $conexion->prepare(
         "INSERT INTO tes_testimonios
@@ -175,7 +192,7 @@ try {
         $conexion->rollBack();
     }
     if ($archivo !== null && !unlink(__DIR__ . '/video/' . $archivo)) {
-        error_log('TES: No se pudo retirar un video después de un error al guardar el testimonio.');
+        error_log('TES: No se pudo retirar el archivo adjunto después de un error al guardar el testimonio.');
     }
     error_log('TES: Error al guardar un testimonio: ' . $error->getMessage());
     tes_error_subida('No fue posible enviar el testimonio. Intenta nuevamente.', $datos);

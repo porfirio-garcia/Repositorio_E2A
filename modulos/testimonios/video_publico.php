@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../nucleo/comun.php';
 require_once __DIR__ . '/includes/video.php';
 
 // El archivo físico permanece protegido: únicamente se entrega con
-// consentimiento expreso y si el testimonio fue publicado.
+// consentimiento expreso y si el testimonio fue aprobado.
 if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
     http_response_code(405);
     header('Allow: GET, HEAD');
@@ -14,7 +14,7 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if (!$id) {
-    no_encontrado('Video no disponible.');
+    no_encontrado('Archivo adjunto no disponible.');
 }
 
 $consulta = bd()->prepare(
@@ -24,9 +24,9 @@ $consulta = bd()->prepare(
 $consulta->execute([$id]);
 $archivo = $consulta->fetchColumn();
 
-$mime = tes_mime_video_guardado($archivo);
+$mime = tes_mime_adjunto_guardado($archivo);
 if ($mime === null) {
-    no_encontrado('Video no disponible.');
+    no_encontrado('Archivo adjunto no disponible.');
 }
 
-tes_entregar_video($archivo, $mime, ($_GET['descargar'] ?? null) === '1');
+tes_entregar_adjunto($archivo, $mime, ($_GET['descargar'] ?? null) === '1');

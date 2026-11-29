@@ -37,7 +37,7 @@ $etiquetaEstado = match ($estado) {
     default => $estado,
 };
 $etiquetas = tes_etiquetas_por_testimonio([$id])[$id] ?? [];
-$video = tes_mime_video_guardado($testimonio['video_archivo']) !== null;
+$mimeAdjunto = tes_mime_adjunto_guardado($testimonio['video_archivo']);
 
 cabecera('Revisión de testimonio', '', '../css/admin.css?v=' . filemtime(__DIR__ . '/../css/admin.css'));
 ?>
@@ -55,15 +55,13 @@ cabecera('Revisión de testimonio', '', '../css/admin.css?v=' . filemtime(__DIR_
         <?php pintar_mensajes(); ?>
         <p class="tes-revision__texto"><?= e($testimonio['testimonio']) ?></p>
 
-        <?php if ($video): ?>
-            <section class="tes-revision__adjunto" aria-labelledby="video-testimonio">
-                <h2 id="video-testimonio">Video del testimonio</h2>
-                <video controls playsinline preload="metadata" aria-labelledby="video-testimonio">
-                    <source src="video.php?id=<?= $id ?>&amp;reproducir=1">
-                    Tu navegador no admite la reproducción de este video.
-                </video>
-                <p><a href="video.php?id=<?= $id ?>">Descargar video</a></p>
-            </section>
+        <?php if ($mimeAdjunto !== null): ?>
+            <?php
+            $claseAdjunto = 'tes-revision__adjunto';
+            $urlAdjunto = 'video.php?id=' . $id . '&reproducir=1';
+            $urlDescarga = 'video.php?id=' . $id;
+            require __DIR__ . '/../includes/adjunto_vista.php';
+            ?>
         <?php endif; ?>
 
         <section class="tes-revision__acciones" aria-labelledby="acciones-testimonio">

@@ -19,9 +19,9 @@ $consulta = bd()->prepare('SELECT video_archivo FROM tes_testimonios WHERE id = 
 $consulta->execute([$id]);
 $archivo = $consulta->fetchColumn();
 
-$mime = tes_mime_video_guardado($archivo);
+$mime = tes_mime_adjunto_guardado($archivo);
 if ($mime === null) {
-    no_encontrado('Este testimonio no tiene un video disponible.');
+    no_encontrado('Este testimonio no tiene un archivo adjunto disponible.');
 }
 
-tes_entregar_video($archivo, $mime, ($_GET['reproducir'] ?? null) !== '1');
+tes_entregar_adjunto($archivo, $mime, ($_GET['reproducir'] ?? null) !== '1');

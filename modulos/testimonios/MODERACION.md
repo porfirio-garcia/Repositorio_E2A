@@ -2,7 +2,7 @@
 
 1. Entra como **Coordinación** y abre **Panel → Testimonios** o la ruta `modulos/testimonios/admin/index.php`.
 2. Elige **Enviado** en el filtro y pulsa **Iniciar revisión**. El testimonio cambia a **En revisión** y se abre su ficha privada para Coordinación.
-3. Lee el testimonio completo en la ficha. Si tiene video, puedes reproducirlo o descargarlo. Desde la misma ficha puedes **Editar etiquetas**, pulsar **Aprobar y publicar** o escribir un motivo de 1 a 300 caracteres y pulsar **Rechazar**.
+3. Lee el testimonio completo en la ficha. Si tiene un adjunto, puedes ver la imagen o reproducir el video y descargar el archivo. Desde la misma ficha puedes **Editar etiquetas**, pulsar **Aprobar y publicar** o escribir un motivo de 1 a 300 caracteres y pulsar **Rechazar**.
 4. Para consultar una decisión, filtra por **Publicado** o **Rechazado**. Abre **Ver testimonio** para consultar la ficha y, si corresponde, el motivo de rechazo. La bandeja muestra nombre, carrera, estado y acciones. Desde ahí puedes administrar el catálogo de etiquetas o eliminar un testimonio.
 
 ## Instalación y cuentas locales

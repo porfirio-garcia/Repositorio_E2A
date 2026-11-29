@@ -181,10 +181,10 @@ cabecera('Subir testimonio', '', 'css/modulo.css?v=' . filemtime(__DIR__ . '/css
             </small>
         </div>
 
-        <!-- VIDEO -->
+        <!-- ARCHIVO ADJUNTO -->
         <div class="campo">
             <label class="campo__etiqueta" for="video">
-                Video (opcional; puede publicarse con tu autorización)
+                Imagen o video (opcional)
             </label>
 
             <input
@@ -192,24 +192,24 @@ cabecera('Subir testimonio', '', 'css/modulo.css?v=' . filemtime(__DIR__ . '/css
                 type="file"
                 id="video"
                 name="video"
-                accept="<?= e('.' . implode(',.', array_keys(TES_FORMATOS_VIDEO))) ?>"
+                accept="<?= e('.' . implode(',.', array_keys(TES_FORMATOS_ADJUNTO)) . ',.jpeg') ?>"
             >
 
             <small class="campo__ayuda">
-                Puedes subir videos en <?= e(TES_FORMATOS_VIDEO_TEXTO) ?>.
+                Adjunta un solo archivo en <?= e(TES_FORMATOS_ADJUNTO_TEXTO) ?>.
                 Tamaño máximo: 35 MB.
             </small>
         </div>
 
-        <!-- AUTORIZACIÓN ESPECÍFICA DEL VIDEO -->
+        <!-- AUTORIZACIÓN DEL ARCHIVO ADJUNTO -->
         <div class="campo">
             <label>
                 <input type="checkbox" name="consentimiento_video" value="1">
-                Si adjunto un video, autorizo que se publique junto con mi testimonio
+                Si adjunto una imagen o un video, autorizo que se publique junto con mi testimonio
                 escrito cuando Coordinación lo apruebe.
             </label>
             <small class="campo__ayuda">
-                Sin esta autorización, el video estará disponible solo para Coordinación.
+                Sin esta autorización, el archivo estará disponible solo para Coordinación.
             </small>
         </div>
 

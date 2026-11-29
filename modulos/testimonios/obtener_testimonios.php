@@ -69,7 +69,7 @@ function tes_listar_publicados(?int $carreraId, ?string $tipo, int $pagina, arra
 
     $consulta = bd()->prepare(
         "SELECT t.id, t.nombre, t.tipo_persona, t.creado_en, c.nombre AS carrera,
-                t.testimonio AS extracto, (t.video_publico = 1 AND t.video_archivo IS NOT NULL) AS tiene_video_publico
+                t.testimonio AS extracto, (t.video_publico = 1 AND t.video_archivo IS NOT NULL) AS tiene_adjunto_publico
          FROM tes_testimonios t
          LEFT JOIN carreras c ON c.id = t.carrera_id
          WHERE $donde
@@ -88,7 +88,7 @@ function tes_listar_publicados(?int $carreraId, ?string $tipo, int $pagina, arra
 function tes_obtener_publicado(int $id): ?array
 {
     $consulta = bd()->prepare(
-        "SELECT t.id, t.nombre, t.tipo_persona, t.creado_en, t.testimonio, t.video_publico, c.nombre AS carrera
+        "SELECT t.id, t.nombre, t.tipo_persona, t.creado_en, t.testimonio, t.video_archivo, t.video_publico, c.nombre AS carrera
          FROM tes_testimonios t
          LEFT JOIN carreras c ON c.id = t.carrera_id
          WHERE t.id = ? AND t.estado = 'aprobado'"

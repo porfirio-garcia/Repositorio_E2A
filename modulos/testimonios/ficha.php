@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/obtener_testimonios.php';
+require_once __DIR__ . '/includes/video.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $testimonio = $id ? tes_obtener_publicado($id) : null;
@@ -32,14 +33,15 @@ cabecera('Testimonio de ' . $testimonio['nombre'], '', 'css/listado.css?v=' . fi
         </p>
         <p class="tes-texto-completo"><?= e($testimonio['testimonio']) ?></p>
         <?php if ((int) $testimonio['video_publico'] === 1): ?>
-            <section class="tes-video-publico" aria-label="Video del testimonio">
-                <h2>Video del testimonio</h2>
-                <video controls playsinline preload="metadata" aria-label="<?= e('Video del testimonio de ' . $testimonio['nombre']) ?>">
-                    <source src="video_publico.php?id=<?= (int) $testimonio['id'] ?>">
-                    Tu navegador no admite la reproducción de este video.
-                </video>
-                <p><a href="video_publico.php?id=<?= (int) $testimonio['id'] ?>&amp;descargar=1">Descargar video</a></p>
-            </section>
+            <?php
+            $mimeAdjunto = tes_mime_adjunto_guardado($testimonio['video_archivo']);
+            if ($mimeAdjunto !== null) {
+                $claseAdjunto = 'tes-video-publico';
+                $urlAdjunto = 'video_publico.php?id=' . $id;
+                $urlDescarga = $urlAdjunto . '&descargar=1';
+                require __DIR__ . '/includes/adjunto_vista.php';
+            }
+            ?>
         <?php endif; ?>
         <?php if ($etiquetas): ?>
             <div class="tes-etiquetas">

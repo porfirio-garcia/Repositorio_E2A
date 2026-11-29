@@ -7,7 +7,7 @@
             <?php foreach ($testimonios as $t): ?>
                 <?php
                 $resumen = tes_resumir_testimonio($t['extracto']);
-                $requiereFicha = $resumen['recortado'] || (bool) $t['tiene_video_publico'];
+                $requiereFicha = $resumen['recortado'] || (bool) $t['tiene_adjunto_publico'];
                 $elementoTarjeta = $requiereFicha ? 'a' : 'article';
                 ?>
                 <<?= $elementoTarjeta ?> class="tarjeta tes-tarjeta"

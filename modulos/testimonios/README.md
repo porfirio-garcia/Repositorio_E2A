@@ -4,13 +4,13 @@
 
 1. Configura el núcleo según el README de la raíz e importa `sql/01-nucleo.sql` si es una instalación nueva.
 2. En una instalación nueva, ejecuta `modulos/testimonios/esquema.sql`. Si ya tienes `tes_historial`, ejecuta primero `modulos/testimonios/migracion_moderacion.sql` una sola vez para conservar los testimonios y las decisiones. Después puedes ejecutar el esquema para crear las tablas de etiquetas que falten.
-3. Si vas a recibir videos, comprueba que PHP pueda escribir en `modulos/testimonios/video/`. En XAMPP, Apache debe aplicar el `.htaccess` de esta carpeta. Si usas otro servidor, configura el bloqueo de acceso HTTP directo a la carpeta. Para aceptar archivos de 35 MB, configura `upload_max_filesize = 35M` y `post_max_size = 40M` o superiores en `php.ini`.
+3. Si vas a recibir adjuntos, comprueba que PHP pueda escribir en `modulos/testimonios/video/`. En XAMPP, Apache debe aplicar el `.htaccess` de esta carpeta. Si usas otro servidor, configura el bloqueo de acceso HTTP directo a la carpeta. Para aceptar archivos de 35 MB, configura `upload_max_filesize = 35M` y `post_max_size = 40M` o superiores en `php.ini`.
 
 ## Flujo
 
-- Abre `modulos/testimonios/` y selecciona **Subir testimonio**. El formulario es público. Pide nombre, tipo de persona, carrera, texto y autorización de publicación. Ya no se solicita generación ni años de estudio; la fecha de creación se registra automáticamente en MySQL. El video es opcional.
+- Abre `modulos/testimonios/` y selecciona **Subir testimonio**. El formulario es público. Pide nombre, tipo de persona, carrera, texto y autorización de publicación. Ya no se solicita generación ni años de estudio; la fecha de creación se registra automáticamente en MySQL. Puedes adjuntar una imagen o un video.
 - Coordinación entra a `modulos/testimonios/admin/`, inicia la revisión y después publica o rechaza con motivo. Consulta [la guía de moderación](MODERACION.md) para el flujo y las pruebas. En **Administrar etiquetas** se pueden crear, renombrar y eliminar etiquetas. Desde **Editar etiquetas** se pueden asignar hasta tres por testimonio. Si un testimonio anterior tiene más de tres, desmarca las que sobran antes de guardar. Al eliminar una etiqueta se retira de todos los testimonios donde se usaba.
-- El listado público muestra los testimonios publicados de treinta en treinta. Permite combinar filtros por carrera, tipo de persona y una etiqueta creada por Coordinación; las etiquetas de las tarjetas son informativas y solo el selector de filtros cambia la etiqueta activa. Las tarjetas muestran hasta **180 caracteres** y crecen según el ancho de pantalla. **Ver más** aparece si el testimonio supera los 180 caracteres o tiene un video público. El texto de hasta 180 caracteres sin video público se muestra completo en un cuadro estático. El testimonio completo se conserva en la ficha. El detalle solo está disponible para testimonios publicados. Los videos se consultan en el panel de moderación. El detalle público reproduce videos únicamente cuando el testimonio está aprobado y existe autorización expresa para publicar el video.
+- El listado público muestra los testimonios publicados de treinta en treinta. Permite combinar filtros por carrera, tipo de persona y una etiqueta creada por Coordinación; las etiquetas de las tarjetas son informativas y solo el selector de filtros cambia la etiqueta activa. Las tarjetas muestran hasta **180 caracteres** y crecen según el ancho de pantalla. **Ver más** aparece si el testimonio supera los 180 caracteres o tiene un archivo adjunto público. El texto de hasta 180 caracteres sin adjunto público se muestra completo en un cuadro estático. El testimonio completo se conserva en la ficha. El detalle solo está disponible para testimonios publicados. Coordinación puede consultar los adjuntos en la ficha privada. Se muestran en la ficha pública cuando el testimonio está aprobado y hay autorización expresa.
 ## Tipos de persona
 
 El módulo permite registrar testimonios de:
@@ -25,12 +25,12 @@ pero opcional para familiares.
 Los testimonios enviados quedan pendientes de moderación.
 Solo los aprobados aparecen en el listado público.
 
-## Video público: migración y consentimiento
+## Archivos adjuntos y autorización
 
 - En instalaciones existentes, ejecutar una sola vez `modulos/testimonios/migracion_video_publico.sql` desde phpMyAdmin antes de usar el nuevo formulario o el reproductor.
 - El campo `video_publico` inicia en `0`: **los videos anteriores siguen siendo privados** hasta obtener el permiso de su autor. No habilitar videos antiguos sin autorización.
-- Al enviar un nuevo testimonio con video, el autor puede autorizar su publicación mediante una casilla independiente. Un video autorizado solo aparece en `ficha.php` cuando Coordinación publica el testimonio.
-- El formulario admite MP4, WebM, MOV, AVI y MKV de hasta 35 MB. `video_publico.php` verifica el estado y la autorización antes de permitir la reproducción o descarga. Si el navegador no reproduce el formato, la ficha permite descargar el video. La carpeta `video/` continúa bloqueada al acceso directo.
+- Al enviar un testimonio con una imagen o un video, el autor puede autorizar su publicación mediante una casilla independiente. El adjunto autorizado solo aparece en `ficha.php` cuando Coordinación publica el testimonio.
+- El formulario admite un solo archivo de hasta 35 MB en JPG, PNG, WebP, GIF, MP4, WebM, MOV, AVI o MKV. Se reutilizan las columnas `video_archivo` y `video_publico` para ambos tipos. `video_publico.php` verifica el estado y la autorización antes de entregar el adjunto. Si el navegador no reproduce el formato, la ficha permite descargar el video. La carpeta `video/` continúa bloqueada al acceso directo.
 
 
 ## Etiquetas en el formulario público
