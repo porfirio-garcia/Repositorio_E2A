@@ -130,19 +130,27 @@ main:has(#testimonios) + .pie {
 .tes-video-publico h2 { margin-bottom: .75rem; font-size: 1.15rem; }
 .tes-video-publico video { display: block; width: 100%; max-height: 34rem; background: #101827; border-radius: .85rem; }
 
-/* Toda la tarjeta es un enlace, incluidas las etiquetas solo informativas. */
+/* La tarjeta completa responde cuando ofrece acceso a la ficha. */
 a.tes-tarjeta {
     color: inherit;
     text-decoration: none;
+}
+
+a.tes-tarjeta:not([href]):hover {
+    box-shadow: var(--sombra-1);
+    border-color: var(--borde);
+}
+
+a.tes-tarjeta[href] {
     cursor: pointer;
     transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-a.tes-tarjeta:hover {
+a.tes-tarjeta[href]:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 22px rgba(12, 34, 73, .12);
     border-color: var(--marca-700);
 }
-a.tes-tarjeta:focus-visible {
+a.tes-tarjeta[href]:focus-visible {
     outline: 3px solid var(--marca-700);
     outline-offset: 3px;
 }
@@ -159,8 +167,8 @@ a.tes-tarjeta:focus-visible {
     text-decoration: none;
 }
 @media (prefers-reduced-motion: reduce) {
-    a.tes-tarjeta { transition: none; }
-    a.tes-tarjeta:hover { transform: none; }
+    a.tes-tarjeta[href] { transition: none; }
+    a.tes-tarjeta[href]:hover { transform: none; }
 }
 
 /* Limpiar filtros con una X accesible y un estilo similar al botón Filtrar. */
@@ -288,6 +296,15 @@ a.tes-tarjeta:focus-visible {
         min-height: 16.5rem;
         max-height: 16.5rem;
     }
+}
+
+/* Permite leer el texto entero antes de medir el recorte visual. */
+.tes-tarjeta:not([href]):not([data-tes-medido]) {
+    height: auto;
+    max-height: none;
+}
+.tes-tarjeta:not([href]):not([data-tes-medido]) .tes-tarjeta__extracto {
+    max-height: none;
 }
 
 /* Navegación numerada: anterior, página activa y siguiente. */

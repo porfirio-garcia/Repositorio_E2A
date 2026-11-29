@@ -6,9 +6,19 @@
             const texto = tarjeta.querySelector('.tes-tarjeta__extracto');
             const enlaceVisual = tarjeta.querySelector('.tes-tarjeta__accion');
             if (!texto || !enlaceVisual) return;
-            const cortado = enlaceVisual.dataset.recortadoPalabras === '1'
+            tarjeta.setAttribute('data-tes-medido', '');
+            // Mide con la misma distribución cada vez, aunque antes tuviera enlace.
+            enlaceVisual.hidden = true;
+            const requiereFicha = enlaceVisual.dataset.requiereFicha === '1'
                 || texto.scrollHeight > texto.clientHeight + 1;
-            enlaceVisual.hidden = !cortado;
+            enlaceVisual.hidden = !requiereFicha;
+            if (requiereFicha) {
+                tarjeta.setAttribute('href', tarjeta.dataset.ficha);
+                tarjeta.setAttribute('aria-label', tarjeta.dataset.nombreEnlace);
+            } else {
+                tarjeta.removeAttribute('href');
+                tarjeta.removeAttribute('aria-label');
+            }
         });
     }
 

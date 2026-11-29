@@ -5,8 +5,15 @@
     <?php else: ?>
         <div class="rejilla">
             <?php foreach ($testimonios as $t): ?>
-                <?php $resumen = tes_resumir_testimonio($t['extracto'], 40); ?>
-                <a class="tarjeta tes-tarjeta" href="ficha.php?id=<?= (int) $t['id'] ?>" aria-label="<?= e('Ver testimonio de ' . $t['nombre']) ?>">
+                <?php
+                $resumen = tes_resumir_testimonio($t['extracto'], 40);
+                $enlace = 'ficha.php?id=' . (int) $t['id'];
+                $nombreEnlace = 'Ver testimonio de ' . $t['nombre'];
+                $requiereFicha = $resumen['recortado'] || (bool) $t['tiene_video_publico'];
+                ?>
+                <a class="tarjeta tes-tarjeta" data-ficha="<?= e($enlace) ?>"
+                   data-nombre-enlace="<?= e($nombreEnlace) ?>"
+                   <?= $requiereFicha ? 'href="' . e($enlace) . '" aria-label="' . e($nombreEnlace) . '"' : '' ?>>
                     <div class="tarjeta__cuerpo">
                         <h2 class="tarjeta__titulo"><?= e($t['nombre']) ?></h2>
                         <p class="leyenda tes-tarjeta__metadatos">
@@ -22,8 +29,8 @@
                         </p>
                         <p class="tes-tarjeta__extracto"><?= e($resumen['texto']) ?><?= $resumen['recortado'] ? '…' : '' ?></p>
                         <span class="tes-tarjeta__accion"
-                              data-recortado-palabras="<?= $resumen['recortado'] ? '1' : '0' ?>"
-                              <?= $resumen['recortado'] ? '' : 'hidden' ?>>
+                              data-requiere-ficha="<?= $requiereFicha ? '1' : '0' ?>"
+                              <?= $requiereFicha ? '' : 'hidden' ?>>
                             Ver más <span aria-hidden="true">→</span>
                         </span>
                     </div>
