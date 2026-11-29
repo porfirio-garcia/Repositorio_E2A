@@ -27,6 +27,7 @@ if ($id === null || $transicion === null) {
     redirigir('index.php');
 }
 
+$ficha = 'revision.php?id=' . $id;
 [$estadoPrevio, $estadoNuevo, $confirmacion] = $transicion;
 $motivo = null;
 if ($accion === 'rechazar') {
@@ -36,7 +37,7 @@ if ($accion === 'rechazar') {
     }
     if ($motivo === null || $motivo === '' || mb_strlen($motivo) > 300) {
         mensaje('error', 'Escribe un motivo de rechazo de 1 a 300 caracteres.');
-        redirigir('index.php');
+        redirigir($ficha);
     }
 }
 
@@ -57,7 +58,7 @@ try {
     if ($actualizar->rowCount() !== 1) {
         $conexion->rollBack();
         mensaje('error', 'El testimonio no existe o su estado actual no permite esta acción.');
-        redirigir('index.php');
+        redirigir($ficha);
     }
 
     $historial = $conexion->prepare(
@@ -77,4 +78,4 @@ try {
     mensaje('error', 'No fue posible guardar la decisión.');
 }
 
-redirigir('index.php');
+redirigir($ficha);

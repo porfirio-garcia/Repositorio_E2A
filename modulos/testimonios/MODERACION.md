@@ -1,9 +1,9 @@
 # Moderación de testimonios
 
 1. Entra como **Coordinación** y abre **Panel → Testimonios** o la ruta `modulos/testimonios/admin/index.php`.
-2. Elige **Enviado** en el filtro y pulsa **Iniciar revisión**. El testimonio cambia a **En revisión** y sigue fuera del listado público.
-3. Revisa el texto y, si se adjuntó un video, descárgalo desde la bandeja. Pulsa **Publicar** o escribe un motivo de 1 a 300 caracteres y pulsa **Rechazar**.
-4. Para consultar una decisión, filtra por **Publicado** o **Rechazado**. El motivo de rechazo se muestra en la bandeja de Coordinación. Desde aquí también puedes gestionar etiquetas y acceder a la acción de borrado.
+2. Elige **Enviado** en el filtro y pulsa **Iniciar revisión**. El testimonio cambia a **En revisión** y se abre su ficha privada para Coordinación.
+3. Lee el testimonio completo en la ficha. Si tiene video, puedes reproducirlo o descargarlo. Desde la misma ficha puedes **Editar etiquetas**, pulsar **Aprobar y publicar** o escribir un motivo de 1 a 300 caracteres y pulsar **Rechazar**.
+4. Para consultar una decisión, filtra por **Publicado** o **Rechazado**. Abre **Ver testimonio** para consultar la ficha y, si corresponde, el motivo de rechazo. La bandeja muestra nombre, carrera, estado y acciones. Desde ahí puedes administrar el catálogo de etiquetas o eliminar un testimonio.
 
 ## Instalación y cuentas locales
 
@@ -20,7 +20,7 @@
 | Publicado | `aprobado` | Estado final |
 | Rechazado | `rechazado` | Estado final |
 
-`admin/actualizar_estado.php` valida el rol, el método POST y el token. Para cambiar el estado, el testimonio debe seguir en el estado anterior que corresponde a la acción. La decisión y su entrada en `tes_moderacion` se guardan en la misma transacción. La bandeja consulta el motivo desde ese historial. Se conservan los valores `pendiente` y `aprobado` para que el formulario y el listado público sigan usando el mismo criterio.
+`admin/actualizar_estado.php` valida el rol, el método POST y el token. Para cambiar el estado, el testimonio debe seguir en el estado anterior que corresponde a la acción. La decisión y su entrada en `tes_moderacion` se guardan en la misma transacción. La ficha privada consulta el motivo desde ese historial. Se conservan los valores `pendiente` y `aprobado` para que el formulario y el listado público sigan usando el mismo criterio.
 
 La incorporación de la etapa de revisión, la migración y las comprobaciones de moderación se prepararon con asistencia de IA.
 

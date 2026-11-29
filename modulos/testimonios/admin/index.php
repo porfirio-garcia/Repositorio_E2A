@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../nucleo/comun.php';
 requerir_rol('coordinacion');
-require_once __DIR__ . '/../includes/etiquetas.php';
 
 $estados = [
     'pendiente' => 'Enviado',
@@ -26,11 +25,7 @@ $pagina = min($paginaSolicitada, $paginas);
 $offset = ($pagina - 1) * $porPagina;
 
 $consulta = $conexion->prepare(
-    "SELECT t.id, t.nombre, t.testimonio, t.estado, t.video_archivo, c.nombre AS carrera,
-            (SELECT m.motivo FROM tes_moderacion AS m
-             WHERE t.estado = 'rechazado' AND m.testimonio_id = t.id
-               AND m.estado_nuevo = 'rechazado'
-             ORDER BY m.id DESC LIMIT 1) AS motivo
+    "SELECT t.id, t.nombre, t.estado, c.nombre AS carrera
      FROM tes_testimonios AS t
      LEFT JOIN carreras AS c ON c.id = t.carrera_id
      WHERE (? = '' OR t.estado = ?)
@@ -43,7 +38,6 @@ $consulta->bindValue(3, $porPagina, PDO::PARAM_INT);
 $consulta->bindValue(4, $offset, PDO::PARAM_INT);
 $consulta->execute();
 $testimonios = $consulta->fetchAll();
-$etiquetas = tes_etiquetas_por_testimonio(array_column($testimonios, 'id'));
 $parametros = $filtro === '' ? [] : ['estado' => $filtro];
 
 cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ . '/../css/admin.css'));
@@ -76,9 +70,7 @@ cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ .
                     <tr role="row">
                         <th scope="col" role="columnheader">Nombre</th>
                         <th scope="col" role="columnheader">Carrera</th>
-                        <th scope="col" role="columnheader">Testimonio</th>
                         <th scope="col" role="columnheader">Estado</th>
-                        <th scope="col" role="columnheader">Etiquetas</th>
                         <th scope="col" role="columnheader">Acciones</th>
                     </tr>
                 </thead>
@@ -87,28 +79,9 @@ cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ .
                         <tr role="row">
                             <td role="cell"><span class="tes-etiqueta" aria-hidden="true">Nombre</span><?= e($t['nombre']) ?></td>
                             <td role="cell"><span class="tes-etiqueta" aria-hidden="true">Carrera</span><?= e($t['carrera'] ?? 'No especificada') ?></td>
-                            <td role="cell" class="tes-texto">
-                                <span class="tes-etiqueta" aria-hidden="true">Testimonio</span>
-                                <?= e($t['testimonio']) ?>
-                                <?php if ($t['video_archivo']): ?>
-                                    <a class="tes-video" href="video.php?id=<?= (int) $t['id'] ?>">Descargar video</a>
-                                <?php endif; ?>
-                            </td>
-                            <td role="cell" class="tes-texto">
+                            <td role="cell">
                                 <span class="tes-etiqueta" aria-hidden="true">Estado</span>
                                 <span class="insignia"><?= e($estados[$t['estado']] ?? $t['estado']) ?></span>
-                                <?php if ($t['motivo'] !== null): ?>
-                                    <p class="tes-motivo"><strong>Motivo:</strong> <?= e($t['motivo']) ?></p>
-                                <?php endif; ?>
-                            </td>
-                            <td role="cell">
-                                <span class="tes-etiqueta" aria-hidden="true">Etiquetas</span>
-                                <?php foreach ($etiquetas[$t['id']] ?? [] as $tag): ?>
-                                    <span class="insignia insignia--info"><?= e($tag['nombre']) ?></span>
-                                <?php endforeach; ?>
-                                <a class="tes-editar-enlace" href="etiquetas.php?testimonio_id=<?= (int) $t['id'] ?>">
-                                    Editar etiquetas
-                                </a>
                             </td>
                             <td role="cell" class="tes-acciones">
                                 <?php $idTestimonio = (int) $t['id']; ?>
@@ -121,25 +94,10 @@ cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ .
                                             <button class="boton boton--primario boton--pequeno"
                                                     type="submit" name="accion" value="revisar">Iniciar revisión</button>
                                         </form>
-                                    <?php elseif ($t['estado'] === 'en_revision'): ?>
-                                        <form method="POST" action="actualizar_estado.php">
-                                            <?= campo_token() ?>
-                                            <input type="hidden" name="id" value="<?= $idTestimonio ?>">
-                                            <button class="boton boton--primario tes-acciones__icono"
-                                                    type="submit" name="accion" value="publicar"
-                                                    aria-label="Publicar" title="Publicar">
-                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-                                            </button>
-                                        </form>
-                                        <form method="POST" action="actualizar_estado.php" id="rechazar-<?= $idTestimonio ?>">
-                                            <?= campo_token() ?>
-                                            <input type="hidden" name="id" value="<?= $idTestimonio ?>">
-                                            <button class="boton boton--peligro tes-acciones__icono"
-                                                    type="submit" name="accion" value="rechazar"
-                                                    aria-label="Rechazar" title="Rechazar">
-                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-                                            </button>
-                                        </form>
+                                    <?php else: ?>
+                                        <a class="boton boton--secundario boton--pequeno" href="revision.php?id=<?= $idTestimonio ?>">
+                                            <?= $t['estado'] === 'en_revision' ? 'Continuar revisión' : 'Ver testimonio' ?>
+                                        </a>
                                     <?php endif; ?>
                                     <form method="POST" action="eliminar_testimonio.php" class="form-eliminar">
                                         <?= campo_token() ?>
@@ -152,14 +110,6 @@ cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ .
                                         </button>
                                     </form>
                                 </div>
-                                <?php if ($t['estado'] === 'en_revision'): ?>
-                                    <div class="tes-acciones__motivo">
-                                        <label for="motivo-<?= $idTestimonio ?>">Motivo de rechazo</label>
-                                        <input class="campo__control" id="motivo-<?= $idTestimonio ?>"
-                                               form="rechazar-<?= $idTestimonio ?>" type="text" name="motivo"
-                                               maxlength="300" required>
-                                    </div>
-                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

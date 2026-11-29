@@ -131,7 +131,7 @@ cabecera('Administrar etiquetas', '', '../css/admin.css');
 ?>
 
 <section class="contenedor seccion">
-    <p><a class="boton boton--secundario boton--pequeno" href="index.php"><span aria-hidden="true">←</span> Volver a moderación</a></p>
+    <p><a class="boton boton--secundario boton--pequeno" href="<?= $testimonioId === null ? 'index.php' : 'revision.php?id=' . $testimonioId ?>"><span aria-hidden="true">←</span> <?= $testimonioId === null ? 'Volver a moderación' : 'Volver al testimonio' ?></a></p>
     <h1>Administrar etiquetas</h1>
     <?php pintar_mensajes(); ?>
 
