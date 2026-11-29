@@ -57,7 +57,6 @@
 
             resultados.innerHTML = html;
             if (guardarHistorial) history.pushState(null, '', direccion);
-            document.dispatchEvent(new Event('tes:listado-actualizado'));
         } catch (error) {
             if (error.name === 'AbortError') return;
             // Si falla la actualización parcial, la navegación clásica sigue funcionando.

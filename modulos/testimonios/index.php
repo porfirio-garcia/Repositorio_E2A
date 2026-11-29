@@ -130,7 +130,6 @@ cabecera('Testimonios', '', 'css/listado.css?v=' . filemtime(__DIR__ . '/css/lis
     </div>
 </section>
 
-<script src="assets/js/tarjetas.js?v=<?= filemtime(__DIR__ . '/assets/js/tarjetas.js') ?>" defer></script>
 <script src="assets/js/filtros.js?v=<?= filemtime(__DIR__ . '/assets/js/filtros.js') ?>" defer></script>
 <?php require __DIR__ . '/includes/cta.php'; ?>
 <?php pie(); ?>

@@ -6,14 +6,15 @@
         <div class="rejilla">
             <?php foreach ($testimonios as $t): ?>
                 <?php
-                $resumen = tes_resumir_testimonio($t['extracto'], 40);
-                $enlace = 'ficha.php?id=' . (int) $t['id'];
-                $nombreEnlace = 'Ver testimonio de ' . $t['nombre'];
+                $resumen = tes_resumir_testimonio($t['extracto']);
                 $requiereFicha = $resumen['recortado'] || (bool) $t['tiene_video_publico'];
+                $elementoTarjeta = $requiereFicha ? 'a' : 'article';
                 ?>
-                <a class="tarjeta tes-tarjeta" data-ficha="<?= e($enlace) ?>"
-                   data-nombre-enlace="<?= e($nombreEnlace) ?>"
-                   <?= $requiereFicha ? 'href="' . e($enlace) . '" aria-label="' . e($nombreEnlace) . '"' : '' ?>>
+                <<?= $elementoTarjeta ?> class="tarjeta tes-tarjeta"
+                    <?php if ($requiereFicha): ?>
+                        href="ficha.php?id=<?= (int) $t['id'] ?>"
+                        aria-label="<?= e('Ver testimonio de ' . $t['nombre']) ?>"
+                    <?php endif; ?>>
                     <div class="tarjeta__cuerpo">
                         <h2 class="tarjeta__titulo"><?= e($t['nombre']) ?></h2>
                         <p class="leyenda tes-tarjeta__metadatos">
@@ -28,11 +29,9 @@
 <?php endif; ?>
                         </p>
                         <p class="tes-tarjeta__extracto"><?= e($resumen['texto']) ?><?= $resumen['recortado'] ? '…' : '' ?></p>
-                        <span class="tes-tarjeta__accion"
-                              data-requiere-ficha="<?= $requiereFicha ? '1' : '0' ?>"
-                              <?= $requiereFicha ? '' : 'hidden' ?>>
-                            Ver más <span aria-hidden="true">→</span>
-                        </span>
+                        <?php if ($requiereFicha): ?>
+                            <span class="tes-tarjeta__accion">Ver más <span aria-hidden="true">→</span></span>
+                        <?php endif; ?>
                     </div>
                     <?php if (isset($etiquetas[$t['id']])): ?>
                         <div class="tarjeta__pie tes-etiquetas">
@@ -41,7 +40,7 @@
                             <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
-                </a>
+                </<?= $elementoTarjeta ?>>
             <?php endforeach; ?>
         </div>
 

@@ -10,7 +10,7 @@
 
 - Abre `modulos/testimonios/` y selecciona **Subir testimonio**. El formulario es público. Pide nombre, tipo de persona, carrera, texto y autorización de publicación. Ya no se solicita generación ni años de estudio; la fecha de creación se registra automáticamente en MySQL. El video es opcional.
 - Coordinación entra a `modulos/testimonios/admin/`, inicia la revisión y después publica o rechaza con motivo. Consulta [la guía de moderación](MODERACION.md) para el flujo y las pruebas. En **Administrar etiquetas** se pueden crear, renombrar y eliminar etiquetas. Desde **Editar etiquetas** se pueden asignar hasta tres por testimonio. Si un testimonio anterior tiene más de tres, desmarca las que sobran antes de guardar. Al eliminar una etiqueta se retira de todos los testimonios donde se usaba.
-- El listado público muestra los testimonios publicados de treinta en treinta. Permite combinar filtros por carrera, tipo de persona y una etiqueta creada por Coordinación; las etiquetas de las tarjetas son informativas y solo el selector de filtros cambia la etiqueta activa. Las tarjetas muestran hasta **40 palabras o 180 caracteres**, con hasta **3 líneas** visibles, con altura uniforme. El enlace **Ver más** aparece cuando el texto se recorta o cuando hay un video público en la ficha. Las tarjetas de texto que se lee completo tienen una presentación estática. El testimonio completo se conserva en la ficha. El detalle solo está disponible para testimonios publicados. Los videos se consultan en el panel de moderación. El detalle público reproduce videos únicamente cuando el testimonio está aprobado y existe autorización expresa para publicar el video.
+- El listado público muestra los testimonios publicados de treinta en treinta. Permite combinar filtros por carrera, tipo de persona y una etiqueta creada por Coordinación; las etiquetas de las tarjetas son informativas y solo el selector de filtros cambia la etiqueta activa. Las tarjetas muestran hasta **180 caracteres** y crecen según el ancho de pantalla. **Ver más** aparece si el testimonio supera los 180 caracteres o tiene un video público. El texto de hasta 180 caracteres sin video público se muestra completo en un cuadro estático. El testimonio completo se conserva en la ficha. El detalle solo está disponible para testimonios publicados. Los videos se consultan en el panel de moderación. El detalle público reproduce videos únicamente cuando el testimonio está aprobado y existe autorización expresa para publicar el video.
 ## Tipos de persona
 
 El módulo permite registrar testimonios de:
@@ -46,7 +46,7 @@ Solo los aprobados aparecen en el listado público.
 
 ## Listado y paginación
 
-- Se muestran 30 testimonios aprobados por página, distribuidos en 3 columnas y hasta 10 filas en pantallas de escritorio (2 columnas en tabletas, 1 en celulares), en tarjetas uniformes con extractos de hasta 40 palabras, 180 caracteres y cuatro líneas; el texto completo se mantiene en la ficha.
+- Se muestran 30 testimonios aprobados por página, distribuidos en 3 columnas y hasta 10 filas en pantallas de escritorio (2 columnas en tabletas, 1 en celulares), en tarjetas con extractos de hasta 180 caracteres. El testimonio completo se mantiene en la ficha.
 - Se eliminó el relleno extra del listado y se evita que las páginas con pocos resultados dejen un hueco grande antes del pie.
 - La navegación usa números de página, Anterior y Siguiente y conserva los filtros activos.
 - Los enlaces de regreso en el formulario, la ficha y las vistas administrativas usan botones del estilo común de la plataforma.
@@ -54,7 +54,7 @@ Solo los aprobados aparecen en el listado público.
 ## Límites de texto
 
 - El formulario acepta de 20 a 3000 **caracteres** por testimonio; no hay un límite de 100 palabras al enviar.
-- En el listado se muestran hasta 40 **palabras**, 180 caracteres y hasta 3 líneas de cada testimonio, con `Ver más` cuando queda texto adicional o hay un video público. La ficha conserva y muestra el testimonio completo.
+- En el listado se muestran hasta **180 caracteres** por testimonio. La tarjeta ocupa las líneas que necesite. La ficha conserva y muestra el testimonio completo.
 - La paginación pública no cambia la bandeja de moderación.
 
 ## Limpieza del módulo
@@ -72,7 +72,6 @@ Los archivos SQL de datos ficticios usados durante el desarrollo ya no forman pa
 
 - `index.php` reutiliza `includes/listado_publico.php` para servir las tarjetas y la paginación cuando llega `tes_fragmento=1`.
 - `assets/js/filtros.js` actualiza el listado mediante solicitudes GET al cambiar cualquier filtro, conserva el historial del navegador y permite avanzar o retroceder en las páginas sin recarga completa.
-- `assets/js/tarjetas.js` vuelve a calcular cuándo mostrar «Ver más» después de cada actualización.
 - Se aceptan varias etiquetas con `etiquetas[]` y se mantiene compatibilidad con enlaces antiguos `?etiqueta=ID`.
 
 ## Desplegable flotante de etiquetas

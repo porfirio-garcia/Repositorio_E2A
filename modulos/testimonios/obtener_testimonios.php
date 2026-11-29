@@ -6,32 +6,17 @@ require_once __DIR__ . '/includes/etiquetas.php';
 
 const TES_POR_PAGINA = 30;
 
-/**
- * El extracto público usa un máximo de 40 palabras Y 180 caracteres.
- * El límite de caracteres protege la cuadrícula ante textos sin espacios.
- * El testimonio original en la base de datos no se modifica.
- */
-function tes_resumir_testimonio(string $texto, int $limitePalabras = 40, int $limiteCaracteres = 180): array
+/** Prepara un extracto de hasta 180 caracteres para el listado público. */
+function tes_resumir_testimonio(string $texto): array
 {
     $texto = trim($texto);
-    if ($texto === '') {
-        return ['texto' => '', 'recortado' => false];
-    }
+    $limite = 180;
+    $recortado = mb_strlen($texto, 'UTF-8') > $limite;
 
-    $palabras = preg_split('/\\s+/u', $texto, $limitePalabras + 1, PREG_SPLIT_NO_EMPTY);
-    if ($palabras === false || $palabras === []) {
-        return ['texto' => '', 'recortado' => false];
-    }
-
-    $recortado = count($palabras) > $limitePalabras;
-    $extracto = implode(' ', array_slice($palabras, 0, $limitePalabras));
-
-    if (mb_strlen($extracto, 'UTF-8') > $limiteCaracteres) {
-        $extracto = rtrim(mb_substr($extracto, 0, $limiteCaracteres, 'UTF-8'));
-        $recortado = true;
-    }
-
-    return ['texto' => $extracto, 'recortado' => $recortado];
+    return [
+        'texto' => $recortado ? rtrim(mb_substr($texto, 0, $limite, 'UTF-8')) : $texto,
+        'recortado' => $recortado,
+    ];
 }
 
 function tes_etiquetas_publicas(): array
