@@ -39,6 +39,7 @@ $consulta->bindValue(4, $offset, PDO::PARAM_INT);
 $consulta->execute();
 $testimonios = $consulta->fetchAll();
 $parametros = $filtro === '' ? [] : ['estado' => $filtro];
+$enlacePagina = static fn (int $numero): string => '?' . http_build_query($parametros + ['pagina' => $numero]);
 
 cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ . '/../css/admin.css'));
 ?>
@@ -116,19 +117,10 @@ cabecera('Panel de Moderación', '', '../css/admin.css?v=' . filemtime(__DIR__ .
                 </tbody>
             </table>
         </div>
-        <nav aria-label="Páginas de moderación">
-            <ul class="paginacion">
-                <?php for ($numero = 1; $numero <= $paginas; $numero++): ?>
-                    <li>
-                        <?php if ($numero === $pagina): ?>
-                            <span aria-current="page"><?= $numero ?></span>
-                        <?php else: ?>
-                            <a href="?<?= e(http_build_query($parametros + ['pagina' => $numero])) ?>"><?= $numero ?></a>
-                        <?php endif; ?>
-                    </li>
-                <?php endfor; ?>
-            </ul>
-        </nav>
+        <?php
+        $etiquetaPaginacion = 'Páginas de moderación';
+        require __DIR__ . '/../includes/paginacion.php';
+        ?>
     <?php endif; ?>
 </section>
 

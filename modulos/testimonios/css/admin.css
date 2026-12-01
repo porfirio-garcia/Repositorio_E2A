@@ -1,3 +1,5 @@
+@import url("paginacion.css");
+
 .tes-filtro {
     display: flex;
     flex-wrap: wrap;

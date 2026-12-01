@@ -44,40 +44,8 @@
             <?php endforeach; ?>
         </div>
 
-        <?php if ($paginas > 1): ?>
-            <nav class="tes-paginacion" aria-label="Páginas de testimonios">
-                <?php if ($pagina > 1): ?>
-                    <a class="tes-paginacion__control" href="<?= e($enlacePagina($pagina - 1)) ?>" rel="prev">
-                        <span aria-hidden="true">←</span> Anterior
-                    </a>
-                <?php else: ?>
-                    <span class="tes-paginacion__control tes-paginacion__control--desactivado" aria-disabled="true">← Anterior</span>
-                <?php endif; ?>
-
-                <div class="tes-paginacion__numeros">
-                    <?php
-                    $primeraVisible = max(1, min($pagina - 2, $paginas - 4));
-                    $ultimaVisible = min($paginas, $primeraVisible + 4);
-                    ?>
-                    <?php for ($numero = $primeraVisible; $numero <= $ultimaVisible; $numero++): ?>
-                        <?php if ($numero === $pagina): ?>
-                            <span class="tes-paginacion__numero tes-paginacion__numero--actual" aria-current="page"><?= $numero ?></span>
-                        <?php else: ?>
-                            <a class="tes-paginacion__numero"
-                               href="<?= e($enlacePagina($numero)) ?>"
-                               aria-label="Ir a la página <?= $numero ?>"><?= $numero ?></a>
-                        <?php endif; ?>
-                    <?php endfor; ?>
-                </div>
-
-                <?php if ($pagina < $paginas): ?>
-                    <a class="tes-paginacion__control" href="<?= e($enlacePagina($pagina + 1)) ?>" rel="next">
-                        Siguiente <span aria-hidden="true">→</span>
-                    </a>
-                <?php else: ?>
-                    <span class="tes-paginacion__control tes-paginacion__control--desactivado" aria-disabled="true">Siguiente →</span>
-                <?php endif; ?>
-                <small class="tes-paginacion__total">Página <?= $pagina ?> de <?= $paginas ?></small>
-            </nav>
-        <?php endif; ?>
+        <?php
+        $etiquetaPaginacion = 'Páginas de testimonios';
+        require __DIR__ . '/paginacion.php';
+        ?>
     <?php endif; ?>

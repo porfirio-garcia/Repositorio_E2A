@@ -133,13 +133,6 @@ cabecera('Panel', $miCarrera['area'] ?? '');
   </div>
 <?php endif; ?>
 
-  <div class="alerta alerta--info mt-6">
-    <p><span class="alerta__titulo">Recuerda.</span>
-       Este menú oculta lo que no te corresponde, pero ocultar no es proteger.
-       Cada página del panel verifica el rol por su cuenta con
-       <code>requerir_rol()</code>.</p>
-  </div>
-
 </section>
 
 <?php

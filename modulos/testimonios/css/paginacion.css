@@ -1,0 +1,59 @@
+/* Navegación numerada: anterior, página activa y siguiente. */
+.tes-paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-block: 1.25rem .4rem;
+}
+.tes-paginacion__numeros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+.tes-paginacion__control,
+.tes-paginacion__numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: .55rem .75rem;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--radio-md);
+    background: var(--blanco);
+    color: var(--marca-700);
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1;
+}
+.tes-paginacion__control { gap: .4rem; }
+.tes-paginacion__salto {
+    padding-inline: .2rem;
+    color: var(--texto-suave);
+}
+a.tes-paginacion__numero:hover,
+a.tes-paginacion__control:hover {
+    background: var(--marca-100);
+    border-color: var(--marca-700);
+}
+.tes-paginacion__numero--actual {
+    background: var(--marca-700);
+    color: var(--blanco);
+    border-color: var(--marca-700);
+}
+.tes-paginacion__control--desactivado {
+    opacity: .4;
+    cursor: not-allowed;
+}
+.tes-paginacion__total {
+    flex-basis: 100%;
+    text-align: center;
+    color: var(--texto-suave);
+}
+.tes-paginacion a:focus-visible {
+    outline: 3px solid var(--marca-700);
+    outline-offset: 2px;
+}
